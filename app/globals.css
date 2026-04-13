@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Brand Colors === */
+  --color-primary-50: #e6f2f2;
+  --color-primary-100: #c0dede;
+  --color-primary-200: #96c8c9;
+  --color-primary-300: #6bb1b3;
+  --color-primary-400: #4a9fa2;
+  --color-primary-500: #0d7377;
+  --color-primary-600: #0b6669;
+  --color-primary-700: #085558;
+  --color-primary-800: #064448;
+  --color-primary-900: #042e30;
+
+  --color-gold-50: #faf6ed;
+  --color-gold-100: #f2e7c8;
+  --color-gold-200: #e8d5a0;
+  --color-gold-300: #ddc278;
+  --color-gold-400: #d3b263;
+  --color-gold-500: #c8a45a;
+  --color-gold-600: #a8893c;
+  --color-gold-700: #876e2f;
+  --color-gold-800: #655224;
+  --color-gold-900: #443718;
+
+  --color-rose-50: #fdf5f5;
+  --color-rose-100: #fae8e9;
+  --color-rose-200: #f4d1d3;
+  --color-rose-300: #eec2c5;
+  --color-rose-400: #e8b4b8;
+  --color-rose-500: #d99096;
+  --color-rose-600: #c66b72;
+  --color-rose-700: #a24e55;
+  --color-rose-800: #7d3a40;
+  --color-rose-900: #59282c;
+
+  /* Neutrals */
+  --color-cream: #fafaf8;
+  --color-charcoal: #2d2d2d;
+  --color-graphite: #6b6b6b;
+  --color-stone: #f0edeb;
+  --color-stone-dark: #e4ded9;
+
+  /* === Typography (next/font sets --font-serif-next / --font-sans-next) === */
+  --font-serif: var(--font-serif-next), "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-sans-next), "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* === Radius === */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+
+  /* === Shadows — soft, premium === */
+  --shadow-soft: 0 2px 8px -2px rgb(13 115 119 / 0.08), 0 1px 3px -1px rgb(0 0 0 / 0.04);
+  --shadow-lift: 0 12px 32px -12px rgb(13 115 119 / 0.15), 0 4px 12px -4px rgb(0 0 0 / 0.06);
+  --shadow-deep: 0 24px 48px -16px rgb(13 115 119 / 0.18), 0 8px 24px -8px rgb(0 0 0 / 0.08);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    font-feature-settings: "cv11", "ss01", "ss03";
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: var(--color-charcoal);
+  }
+
+  h1 { font-size: clamp(2.25rem, 1.6rem + 3.2vw, 3.75rem); }
+  h2 { font-size: clamp(1.875rem, 1.4rem + 2.4vw, 2.75rem); }
+  h3 { font-size: clamp(1.375rem, 1.15rem + 1.1vw, 1.75rem); }
+  h4 { font-size: 1.25rem; }
+
+  p {
+    max-width: 72ch;
+  }
+
+  ::selection {
+    background: var(--color-primary-500);
+    color: white;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+
+  .container-tight {
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+
+  .section-y {
+    padding-top: clamp(4rem, 3rem + 4vw, 6rem);
+    padding-bottom: clamp(4rem, 3rem + 4vw, 6rem);
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium tracking-[0.2em] uppercase text-[color:var(--color-primary-500)];
+  }
+
+  .gold-line {
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--color-gold-500);
+    vertical-align: middle;
+  }
+
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms ease;
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* === Custom scrollbar === */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-stone); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-primary-300);
+    border-radius: 8px;
+    border: 2px solid var(--color-stone);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-primary-500); }
+}
